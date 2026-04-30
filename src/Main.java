@@ -16,7 +16,7 @@ void main(String[] args) {
                 "SKU",
                 "asas",
                 2f);
-
+                
         productService.create(produto);
         productService.listAll();
     }

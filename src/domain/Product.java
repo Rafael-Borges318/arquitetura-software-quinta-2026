@@ -1,18 +1,43 @@
 package domain;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import java.lang.reflect.Array;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
+@Entity
+@Table(name = "product")
 public class Product implements EntityInterface {
+    
+    @Id
+    @Column(name = "uuid", updatable = false, nullable = false)
     private UUID uuid;
+    
+    @Column(name = "sku", nullable = false)
     private String sku;
+    
+    @Column(name = "name", nullable = false)
     private String name;
+    
+    @Column(name = "price")
     private Float price;
+    
+    @Column(name = "date_price")
     private Date datePrice;
-    private ArrayList<Price> historicalPrice = new ArrayList<>();
+    
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "product_uuid")
+    private List<Price> historicalPrice = new ArrayList<>();
 
     public Product() {
     }
@@ -25,7 +50,7 @@ public class Product implements EntityInterface {
 
     public Product(UUID uuid, String sku, String name, Float price) {
         this.uuid = uuid;
-        sku = sku;
+        this.sku = sku;
         this.name = name;
         this.price = price;
     }
@@ -35,7 +60,7 @@ public class Product implements EntityInterface {
     }
 
     public void setSku(String sku) {
-        sku = sku;
+        this.sku = sku;
     }
 
     public String getName() {
@@ -70,7 +95,7 @@ public class Product implements EntityInterface {
         this.datePrice = datePrice;
     }
 
-    public ArrayList<Price> getHistoricalPrice() {
+    public List<Price> getHistoricalPrice() {
         return historicalPrice;
     }
 
@@ -81,8 +106,8 @@ public class Product implements EntityInterface {
     @Override
     public String toString() {
         return "Product{" +
-                "UUID='" + uuid.toString() +'\'' +
-                "Sku='" + sku + '\'' +
+                "UUID='" + (uuid != null ? uuid.toString() : "null") +'\'' +
+                ", Sku='" + sku + '\'' +
                 ", name='" + name + '\'' +
                 ", price=" + price +
                 ", datePrice=" + datePrice +
@@ -91,6 +116,6 @@ public class Product implements EntityInterface {
     }
     @Override
     public UUID getUUID() {
-        return null;
+        return uuid;
     }
 }

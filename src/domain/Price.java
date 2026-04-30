@@ -1,15 +1,26 @@
 package domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.UUID;
 
+@Entity
+@Table(name = "price")
 public class Price implements EntityInterface {
-    private UUID uuid;
+    
+    @Id
+    @Column(name = "uuid", updatable = false, nullable = false)
+    private UUID uuid = UUID.randomUUID();
+    
+    @Column(name = "price")
     private Float price;
+    
+    @Column(name = "date")
     private Date date;
-
-
 
     public Price() {
     }
@@ -34,6 +45,6 @@ public class Price implements EntityInterface {
     }
     @Override
     public UUID getUUID() {
-        return null;
+        return uuid;
     }
 }
